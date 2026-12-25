@@ -12,6 +12,11 @@ Releases up to and including v1.0.6 predate this file; their notes are on the
 
 ## [Unreleased]
 
+### Security
+
+- Built with Go 1.27.5, which fixes GO-2026-7049, GO-2026-7051 and
+  GO-2026-7052 in the standard library's `net/http` and HTTP/2.
+
 ## [1.2.2] - 2026-11-24
 
 ### Changed
