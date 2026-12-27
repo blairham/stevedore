@@ -141,9 +141,11 @@ Two tools, one per artifact kind: **stevedore** releases its own container image
 (dogfooding, `.stevedore.yaml`), and **GoReleaser** (`.goreleaser.yaml`)
 publishes the CLI binary + Homebrew formula + GitHub release. See
 `.github/workflows/release.yml`. The formula is a source build plus bottles
-of the release binaries (`homebrew_bottles`, from blairham/goreleaser, which
-`release.yml` selects with `goreleaser-ref`; official GoReleaser rejects that
-key).
+of the release binaries (`homebrew_bottles`, from the blairham/goreleaser
+release `go-release.yml` installs by default; official GoReleaser rejects that
+key). It is pushed to the tap with a token `go-release.yml` mints from the
+release app (`release.yml` passes the `RELEASE_APP_CLIENT_ID` variable and the
+`RELEASE_APP_PRIVATE_KEY` secret).
 
 The GitHub release's notes are the tag's section of `CHANGELOG.md`, passed to
 GoReleaser as `--release-notes` by blairham/.github's shared `go-release.yml`,
